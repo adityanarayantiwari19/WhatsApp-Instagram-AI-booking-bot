@@ -1,0 +1,165 @@
+{
+  "business_info": {
+    "name": "Aura Luxe Aesthetic & Dental Clinic",
+    "short_name": "Aura Luxe Clinic",
+    "tagline": "Bespoke Smile Design & Advanced Medical Aesthetics",
+    "phone": "+91 98765 43210",
+    "whatsapp_display": "+91 98765 43210",
+    "instagram_handle": "@auraluxe.clinic",
+    "website": "https://auraluxeclinic.com",
+    "email": "concierge@auraluxeclinic.com"
+  },
+  "location": {
+    "address_line": "Suite 402, 4th Floor, Horizon Luxury Towers, MG Road",
+    "city": "Bangalore",
+    "pincode": "560001",
+    "state": "Karnataka",
+    "country": "India",
+    "landmark": "Opposite 1 MG-Lido Mall, 2 mins walk from Trinity Metro Station",
+    "parking": "Complimentary valet parking available at basement B1",
+    "google_maps_link": "https://maps.google.com/?q=Aura+Luxe+Clinic+Bangalore"
+  },
+  "schedule_settings": {
+    "working_days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    "closed_days": ["Sunday"],
+    "start_time": "10:00",
+    "end_time": "19:00",
+    "start_time_display": "10:00 AM",
+    "end_time_display": "07:00 PM",
+    "slot_duration_minutes": 30,
+    "timezone": "Asia/Kolkata",
+    "lunch_break": "13:30 - 14:00"
+  },
+  "services": [
+    {
+      "id": "dental_consult",
+      "category": "Dental & Smile Makeovers",
+      "name": "Comprehensive Dental Consultation & Digital X-Ray",
+      "short_name": "Dental Consultation",
+      "duration_minutes": 30,
+      "price_inr": 1000,
+      "price_usd": 25,
+      "description": "Full oral health examination, digital intraoral scan, and personalized treatment roadmap."
+    },
+    {
+      "id": "teeth_whitening",
+      "category": "Dental & Smile Makeovers",
+      "name": "Professional In-Clinic Laser Teeth Whitening",
+      "short_name": "Teeth Whitening",
+      "duration_minutes": 45,
+      "price_inr": 9500,
+      "price_usd": 130,
+      "description": "Advanced LED laser whitening brightening smiles by up to 6-8 shades safely in one session."
+    },
+    {
+      "id": "porcelain_veneers",
+      "category": "Dental & Smile Makeovers",
+      "name": "Porcelain Veneers / Digital Smile Makeover",
+      "short_name": "Veneers & Smile Makeover",
+      "duration_minutes": 60,
+      "price_inr": 18000,
+      "price_usd": 250,
+      "pricing_note": "per tooth",
+      "description": "Ultra-thin custom ceramic veneers crafted with 3D digital smile design for Hollywood perfection."
+    },
+    {
+      "id": "invisalign_eval",
+      "category": "Dental & Smile Makeovers",
+      "name": "Invisalign Clear Aligners 3D Assessment",
+      "short_name": "Invisalign Assessment",
+      "duration_minutes": 30,
+      "price_inr": 3500,
+      "price_usd": 50,
+      "description": "iTero 3D digital simulation showing how your teeth will move before starting treatment."
+    },
+    {
+      "id": "dental_cleaning",
+      "category": "Dental & Smile Makeovers",
+      "name": "Ultrasonic Scaling & Deep Stain Polishing",
+      "short_name": "Dental Cleaning",
+      "duration_minutes": 30,
+      "price_inr": 2200,
+      "price_usd": 30,
+      "description": "Painless ultrasonic tartar removal and pearl airflow polishing for fresh breath and clean teeth."
+    },
+    {
+      "id": "skin_consult",
+      "category": "Aesthetics & Medical Dermatology",
+      "name": "Aesthetic Doctor & Skin Health Consultation",
+      "short_name": "Skin Consultation",
+      "duration_minutes": 30,
+      "price_inr": 1500,
+      "price_usd": 35,
+      "description": "Comprehensive skin and facial analysis with our board-certified aesthetic dermatologist."
+    },
+    {
+      "id": "hydrafacial_md",
+      "category": "Aesthetics & Medical Dermatology",
+      "name": "Signature Medical-Grade HydraFacial MD",
+      "short_name": "HydraFacial MD",
+      "duration_minutes": 45,
+      "price_inr": 6500,
+      "price_usd": 90,
+      "description": "Vortex suction extraction, fruit acid peel, and deep antioxidant hydration for immediate glass skin."
+    },
+    {
+      "id": "carbon_laser",
+      "category": "Aesthetics & Medical Dermatology",
+      "name": "Hollywood Carbon Laser Peel (China Doll Facial)",
+      "short_name": "Carbon Laser Peel",
+      "duration_minutes": 45,
+      "price_inr": 5000,
+      "price_usd": 70,
+      "description": "Laser exfoliation targeting pores, acne scars, hyperpigmentation, and instant radiant glow."
+    },
+    {
+      "id": "botox_treatment",
+      "category": "Aesthetics & Medical Dermatology",
+      "name": "Botox Anti-Wrinkle Treatment (Allergan USA)",
+      "short_name": "Botox Treatment",
+      "duration_minutes": 30,
+      "price_inr": 450,
+      "price_usd": 7,
+      "pricing_note": "per unit (Forehead ~20-30 units, Crow's feet ~16-24 units)",
+      "description": "Smooths dynamic forehead lines, frown lines, and crow's feet with natural, subtle results."
+    },
+    {
+      "id": "dermal_fillers",
+      "category": "Aesthetics & Medical Dermatology",
+      "name": "Juvederm Hyaluronic Lip & Cheek Dermal Fillers",
+      "short_name": "Dermal Fillers",
+      "duration_minutes": 45,
+      "price_inr": 22000,
+      "price_usd": 300,
+      "pricing_note": "per 1ml syringe",
+      "description": "Hydrate and plump lips or restore cheek volume with US-FDA approved hyaluronic acid."
+    }
+  ],
+  "cancellation_policy": {
+    "summary": "Free cancellation or rescheduling up to 4 hours prior to appointment.",
+    "deposit_required": false,
+    "payment_terms": "No advance prepayment needed. Pay at the clinic via UPI, Credit/Debit Card, Netbanking, Cash, or 0% EMI."
+  },
+  "frequently_asked_questions": [
+    {
+      "question": "Is the teeth whitening procedure painful?",
+      "answer": "Not at all! We apply a protective enamel desensitizer before our gentle blue laser LED system, ensuring zero to minimal sensitivity."
+    },
+    {
+      "question": "How long does a HydraFacial take and is there downtime?",
+      "answer": "It takes about 45 minutes with absolute zero downtime—you can put on makeup or attend events right after with a glowing complexion."
+    },
+    {
+      "question": "What payment methods are accepted?",
+      "answer": "We accept UPI (Google Pay, PhonePe, Paytm), all major Credit/Debit Cards, Cash, and 0% interest EMI options for treatments above ₹20,000."
+    },
+    {
+      "question": "Where is the clinic located?",
+      "answer": "We are located at Suite 402, Horizon Luxury Towers, MG Road, Bangalore, right opposite 1 MG Mall and 2 mins from Trinity Metro. Free valet parking is provided."
+    },
+    {
+      "question": "Can I reschedule or cancel my appointment?",
+      "answer": "Yes, rescheduling or cancellation is 100% free up to 4 hours before your scheduled time. Simply reply here to let us know!"
+    }
+  ]
+}

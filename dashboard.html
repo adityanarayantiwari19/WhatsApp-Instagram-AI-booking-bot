@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura Luxe AI Concierge - WhatsApp & Instagram Live Simulator</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    /* Custom scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.05);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 9999px;
+    }
+    .chat-scroll {
+      scroll-behavior: smooth;
+    }
+    /* Typing pulse */
+    @keyframes typingDot {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+      40% { transform: translateY(-4px); opacity: 1; }
+    }
+    .dot-1 { animation: typingDot 1.4s infinite ease-in-out; }
+    .dot-2 { animation: typingDot 1.4s infinite ease-in-out 0.2s; }
+    .dot-3 { animation: typingDot 1.4s infinite ease-in-out 0.4s; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+
+  <!-- Top Navigation Header -->
+  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 via-teal-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+          <i data-lucide="bot" class="w-6 h-6 text-white"></i>
+        </div>
+        <div>
+          <h1 class="font-bold text-lg leading-tight flex items-center gap-2">
+            Aura Luxe AI Sales Concierge
+            <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Live v1.0</span>
+          </h1>
+          <p class="text-xs text-slate-400">WhatsApp & Instagram DM Autonomous Booking Agent</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-800 border border-slate-700 text-slate-300">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          FastAPI Server
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-800 border border-slate-700 text-slate-300">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i>
+          Gemini GenAI
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-800 border border-slate-700 text-slate-300">
+          <i data-lucide="calendar" class="w-3.5 h-3.5 text-indigo-400"></i>
+          Google Calendar / SQLite
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Grid Layout -->
+  <main class="max-w-7xl mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+    <!-- LEFT COLUMN: Mobile Chat Simulator (Cols 1-5) -->
+    <div class="lg:col-span-5 flex flex-col items-center">
+      
+      <!-- Channel Switcher Tabs -->
+      <div class="w-full max-w-sm mb-3 bg-slate-900 p-1 rounded-xl border border-slate-800 flex items-center justify-between shadow-inner">
+        <button id="tab-whatsapp" onclick="switchChannel('whatsapp')" class="flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-all bg-emerald-600 text-white shadow-sm">
+          <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+          WhatsApp Mode
+        </button>
+        <button id="tab-instagram" onclick="switchChannel('instagram')" class="flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-all text-slate-400 hover:text-white">
+          <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+          Instagram DM
+        </button>
+      </div>
+
+      <!-- Phone Mockup Frame -->
+      <div class="w-full max-w-sm bg-slate-900 border-4 border-slate-800 rounded-[40px] shadow-2xl overflow-hidden flex flex-col h-[700px] relative ring-1 ring-slate-700/50">
+        
+        <!-- Phone Top Speaker / Camera Notch -->
+        <div class="bg-black py-1.5 px-6 flex items-center justify-between text-[11px] text-slate-400 font-medium select-none">
+          <span id="phone-clock">10:00 AM</span>
+          <div class="w-20 h-4 bg-slate-800 rounded-full mx-auto"></div>
+          <div class="flex items-center gap-1">
+            <i data-lucide="wifi" class="w-3 h-3"></i>
+            <i data-lucide="battery" class="w-3.5 h-3.5"></i>
+          </div>
+        </div>
+
+        <!-- Phone Header (Dynamic: WhatsApp vs Instagram) -->
+        <div id="phone-header" class="px-3 py-2.5 flex items-center justify-between transition-colors bg-[#075E54] text-white">
+          <div class="flex items-center space-x-2.5">
+            <button class="p-1 hover:bg-black/10 rounded-full">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            </button>
+            <div class="relative">
+              <div id="header-avatar" class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-xs font-bold overflow-hidden border border-white/20">
+                ✨
+              </div>
+              <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-400 border-2 border-[#075E54] rounded-full"></span>
+            </div>
+            <div>
+              <div class="flex items-center gap-1">
+                <span id="header-title" class="font-semibold text-xs leading-none">Aura Luxe Clinic</span>
+                <i data-lucide="check-circle-2" class="w-3 h-3 text-sky-400 fill-sky-400"></i>
+              </div>
+              <span id="header-status" class="text-[10px] text-emerald-100/90 leading-none">online & booking 24/7</span>
+            </div>
+          </div>
+          <div class="flex items-center space-x-2 text-white/80">
+            <button onclick="resetConversation()" title="Clear Chat History" class="p-1.5 hover:bg-white/10 rounded-full transition-colors text-xs flex items-center gap-1">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Chat Messages Container -->
+        <div id="chat-messages" class="flex-1 p-3 overflow-y-auto space-y-2.5 chat-scroll transition-colors bg-[#0b141a]">
+          <!-- Welcome message rendered via JS -->
+        </div>
+
+        <!-- Typing Indicator Container -->
+        <div id="typing-indicator" class="hidden px-4 py-1.5 bg-[#0b141a]">
+          <div class="inline-flex items-center gap-1.5 bg-slate-800/80 px-3 py-1.5 rounded-full text-[11px] text-slate-300">
+            <span>Aura Luxe typing</span>
+            <div class="flex gap-1 items-center">
+              <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full dot-1"></span>
+              <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full dot-2"></span>
+              <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full dot-3"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Prompt Chips Carousel -->
+        <div class="px-2.5 py-1.5 bg-slate-900/90 border-t border-slate-800/60 overflow-x-auto flex gap-1.5 whitespace-nowrap text-[11px] no-scrollbar">
+          <button onclick="sendQuickPrompt('What is the cost of laser teeth whitening?')" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-full border border-slate-700 transition-colors">
+            🦷 Whitening Cost?
+          </button>
+          <button onclick="sendQuickPrompt('What is the price of HydraFacial MD?')" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-full border border-slate-700 transition-colors">
+            ✨ HydraFacial Price?
+          </button>
+          <button onclick="sendQuickPrompt('Are there any slots available for tomorrow?')" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-full border border-slate-700 transition-colors">
+            📅 Tomorrow Slots?
+          </button>
+          <button onclick="sendQuickPrompt('Kal 2:00 PM par Teeth Whitening book kar do for Rahul Sharma')" class="px-2.5 py-1 bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 rounded-full border border-emerald-800 transition-colors">
+            🇮🇳 Hinglish Booking Test
+          </button>
+          <button onclick="sendQuickPrompt('Where is your clinic located and is there parking?')" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-full border border-slate-700 transition-colors">
+            📍 Location & Parking
+          </button>
+        </div>
+
+        <!-- Chat Input Footer -->
+        <div id="phone-footer" class="p-2.5 bg-slate-900 border-t border-slate-800 flex items-center gap-2">
+          <input 
+            type="text" 
+            id="chat-input" 
+            placeholder="Type your message..." 
+            onkeydown="if(event.key === 'Enter') handleSend();"
+            class="flex-1 bg-slate-800 text-xs text-white placeholder-slate-400 px-3.5 py-2.5 rounded-full border border-slate-700 focus:outline-none focus:border-emerald-500 transition-colors"
+          />
+          <button 
+            id="send-btn" 
+            onclick="handleSend()" 
+            class="w-9 h-9 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center transition-all shadow-md flex-shrink-0"
+          >
+            <i data-lucide="send" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+      </div>
+      <p class="text-[11px] text-slate-500 mt-2 text-center">Interactive Simulator • Direct FastAPI to Gemini & Calendar connection</p>
+    </div>
+
+
+    <!-- RIGHT COLUMN: Control Center & Live Inspector (Cols 6-12) -->
+    <div class="lg:col-span-7 space-y-6">
+
+      <!-- Active Guardrails Card -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-sm">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+          Production Guardrails & Agent Rules Active
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="bg-slate-950/70 border border-slate-800/80 rounded-xl p-3">
+            <div class="flex items-center gap-2 text-emerald-400 font-semibold text-xs mb-1">
+              <i data-lucide="message-square-text" class="w-3.5 h-3.5"></i>
+              Max 3 Sentences
+            </div>
+            <p class="text-[11px] text-slate-400 leading-relaxed">Replies strictly under 3 sentences for seamless WhatsApp/IG mobile readability.</p>
+          </div>
+          <div class="bg-slate-950/70 border border-slate-800/80 rounded-xl p-3">
+            <div class="flex items-center gap-2 text-sky-400 font-semibold text-xs mb-1">
+              <i data-lucide="languages" class="w-3.5 h-3.5"></i>
+              Multi-Language Match
+            </div>
+            <p class="text-[11px] text-slate-400 leading-relaxed">Detects and naturally mirrors English, Hindi, and natural conversational Hinglish.</p>
+          </div>
+          <div class="bg-slate-950/70 border border-slate-800/80 rounded-xl p-3">
+            <div class="flex items-center gap-2 text-indigo-400 font-semibold text-xs mb-1">
+              <i data-lucide="database" class="w-3.5 h-3.5"></i>
+              Zero Hallucination
+            </div>
+            <p class="text-[11px] text-slate-400 leading-relaxed">Prices & availability strictly verified via business config & Google Calendar API.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Bookings Tracker Card -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
+              <i data-lucide="calendar-check" class="w-4 h-4 text-indigo-400"></i>
+              Live Booked Appointments
+            </h2>
+            <p class="text-xs text-slate-400">Synced to SQLite Database & Google Calendar API</p>
+          </div>
+          <button onclick="loadAppointments()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-lg border border-slate-700 flex items-center gap-1 transition-colors">
+            <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+            Refresh
+          </button>
+        </div>
+
+        <div id="appointments-container" class="space-y-2 max-h-56 overflow-y-auto pr-1">
+          <!-- Dynamically populated -->
+          <div class="text-center py-6 text-slate-500 text-xs">Loading appointments...</div>
+        </div>
+      </div>
+
+      <!-- Live Slot Inspector Widget -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div>
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
+              <i data-lucide="clock" class="w-4 h-4 text-teal-400"></i>
+              Live 30-Minute Slot Inspector
+            </h2>
+            <p class="text-xs text-slate-400">Business hours: 10:00 AM - 07:00 PM (Mon - Sat)</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <input type="date" id="slot-date-picker" class="bg-slate-800 border border-slate-700 rounded-lg text-xs px-2.5 py-1.5 text-white focus:outline-none focus:border-teal-500">
+            <button onclick="inspectSlots()" class="text-xs bg-teal-600 hover:bg-teal-500 text-white px-3 py-1.5 rounded-lg font-medium transition-colors">
+              Inspect Slots
+            </button>
+          </div>
+        </div>
+
+        <div id="slots-display" class="bg-slate-950/70 border border-slate-800/80 rounded-xl p-3 min-h-[80px] flex flex-wrap gap-2 items-center">
+          <!-- Slots rendered via JS -->
+        </div>
+      </div>
+
+      <!-- Clinic Catalog & Services Quick Reference -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-sm">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-2">
+          <i data-lucide="book-open" class="w-4 h-4 text-amber-400"></i>
+          Aura Luxe Services & Pricing Reference
+        </h2>
+        <div id="services-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+          <!-- Populated from business_config.json -->
+        </div>
+      </div>
+
+      <!-- Meta Webhook Technical Specs Card -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-sm text-xs text-slate-400 space-y-2">
+        <div class="flex items-center justify-between font-semibold text-slate-300">
+          <span class="flex items-center gap-1.5">
+            <i data-lucide="network" class="w-3.5 h-3.5 text-emerald-400"></i>
+            Meta Cloud API Webhook Endpoints
+          </span>
+          <span class="text-[10px] bg-slate-800 px-2 py-0.5 rounded text-emerald-400 font-mono">Status: Ready</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 font-mono text-[11px]">
+          <div class="bg-slate-950 p-2 rounded border border-slate-800">
+            <span class="text-emerald-400 font-bold">GET</span> /webhook
+            <p class="text-[10px] text-slate-500 font-sans mt-0.5">Verification handshake with hub.challenge</p>
+          </div>
+          <div class="bg-slate-950 p-2 rounded border border-slate-800">
+            <span class="text-sky-400 font-bold">POST</span> /webhook
+            <p class="text-[10px] text-slate-500 font-sans mt-0.5">FastAPI BackgroundTasks & deduplication</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <script>
+    // State
+    let currentChannel = 'whatsapp';
+    const sessionId = 'demo_user_' + Math.floor(Math.random() * 10000);
+    const clientPhone = '+91 98765 43210';
+
+    // Clock
+    function updateClock() {
+      const now = new Date();
+      const hours = now.getHours();
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const ampm = hours >= 12 ? 'PM' : 'AM';
+      const formatted = (hours % 12 || 12) + ':' + minutes + ' ' + ampm;
+      document.getElementById('phone-clock').innerText = formatted;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // Default Date Picker to Tomorrow
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    document.getElementById('slot-date-picker').value = tomorrow.toISOString().split('T')[0];
+
+    // Switch Channel between WhatsApp and Instagram
+    function switchChannel(channel) {
+      currentChannel = channel;
+      const tabWa = document.getElementById('tab-whatsapp');
+      const tabIg = document.getElementById('tab-instagram');
+      const header = document.getElementById('phone-header');
+      const footer = document.getElementById('phone-footer');
+      const chatArea = document.getElementById('chat-messages');
+      const sendBtn = document.getElementById('send-btn');
+      const headerAvatar = document.getElementById('header-avatar');
+      const headerTitle = document.getElementById('header-title');
+      const headerStatus = document.getElementById('header-status');
+
+      if (channel === 'whatsapp') {
+        tabWa.className = "flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-all bg-emerald-600 text-white shadow-sm";
+        tabIg.className = "flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-all text-slate-400 hover:text-white";
+        
+        header.className = "px-3 py-2.5 flex items-center justify-between transition-colors bg-[#075E54] text-white";
+        chatArea.className = "flex-1 p-3 overflow-y-auto space-y-2.5 chat-scroll transition-colors bg-[#0b141a]";
+        sendBtn.className = "w-9 h-9 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center transition-all shadow-md flex-shrink-0";
+        headerAvatar.className = "w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-xs font-bold overflow-hidden border border-white/20";
+        headerTitle.innerText = "Aura Luxe Clinic";
+        headerStatus.innerText = "online & booking 24/7";
+      } else {
+        tabIg.className = "flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-all bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-sm";
+        tabWa.className = "flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-all text-slate-400 hover:text-white";
+        
+        header.className = "px-3 py-2.5 flex items-center justify-between transition-colors bg-gradient-to-r from-[#1e1b4b] via-[#311042] to-[#1e1b4b] text-white border-b border-white/10";
+        chatArea.className = "flex-1 p-3 overflow-y-auto space-y-2.5 chat-scroll transition-colors bg-[#0f0c1b]";
+        sendBtn.className = "w-9 h-9 rounded-full bg-gradient-to-tr from-purple-600 to-pink-500 hover:opacity-90 text-white flex items-center justify-center transition-all shadow-md flex-shrink-0";
+        headerAvatar.className = "w-9 h-9 rounded-full p-[2px] bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 flex items-center justify-center";
+        headerTitle.innerText = "auraluxe.clinic";
+        headerStatus.innerText = "Aesthetic & Dental Concierge";
+      }
+      lucide.createIcons();
+    }
+
+    // Append Message to UI
+    function appendMessage(role, text, toolData = null) {
+      const container = document.getElementById('chat-messages');
+      const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      const msgDiv = document.createElement('div');
+      msgDiv.className = `flex flex-col ${role === 'user' ? 'items-end' : 'items-start'} max-w-[88%] ${role === 'user' ? 'ml-auto' : 'mr-auto'}`;
+
+      let bubbleClass = "";
+      if (currentChannel === 'whatsapp') {
+        bubbleClass = role === 'user' 
+          ? "bg-[#005c4b] text-white rounded-2xl rounded-tr-none px-3.5 py-2 shadow-sm text-xs leading-relaxed" 
+          : "bg-[#202c33] text-slate-100 rounded-2xl rounded-tl-none px-3.5 py-2 shadow-sm text-xs leading-relaxed border border-slate-700/40";
+      } else {
+        bubbleClass = role === 'user' 
+          ? "bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-2xl rounded-tr-sm px-3.5 py-2 shadow-sm text-xs leading-relaxed" 
+          : "bg-slate-800/90 text-slate-100 rounded-2xl rounded-tl-sm px-3.5 py-2 shadow-sm text-xs leading-relaxed border border-white/10";
+      }
+
+      let toolBadgeHtml = "";
+      if (toolData && toolData.length > 0) {
+        toolData.forEach(t => {
+          toolBadgeHtml += `
+            <div class="mt-1.5 p-1.5 rounded-lg bg-black/30 border border-emerald-500/30 text-[10px] text-emerald-300 flex items-center gap-1">
+              <i data-lucide="check" class="w-3 h-3 text-emerald-400"></i>
+              <span>Tool Called: <strong>${t.tool || 'Action'}</strong></span>
+            </div>
+          `;
+        });
+      }
+
+      msgDiv.innerHTML = `
+        <div class="${bubbleClass}">
+          <p>${escapeHtml(text)}</p>
+          ${toolBadgeHtml}
+          <div class="flex items-center justify-end gap-1 mt-1 text-[9px] text-white/50">
+            <span>${timeStr}</span>
+            ${role === 'user' ? '<span class="text-sky-300">✓✓</span>' : ''}
+          </div>
+        </div>
+      `;
+
+      container.appendChild(msgDiv);
+      container.scrollTop = container.scrollHeight;
+      lucide.createIcons();
+    }
+
+    function escapeHtml(string) {
+      return String(string).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    // Send Message Handler
+    async function handleSend() {
+      const input = document.getElementById('chat-input');
+      const message = input.value.trim();
+      if (!message) return;
+
+      appendMessage('user', message);
+      input.value = '';
+
+      // Show typing indicator
+      const typing = document.getElementById('typing-indicator');
+      typing.classList.remove('hidden');
+
+      try {
+        const response = await fetch('/api/demo/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            message: message,
+            session_id: sessionId,
+            channel: currentChannel,
+            client_contact: clientPhone
+          })
+        });
+        const data = await response.json();
+        typing.classList.add('hidden');
+
+        appendMessage('model', data.reply, data.tool_calls_executed);
+        
+        // Refresh appointments and slots if a tool was executed
+        if (data.tool_calls_executed && data.tool_calls_executed.length > 0) {
+          loadAppointments();
+          inspectSlots();
+        }
+
+      } catch (err) {
+        typing.classList.add('hidden');
+        appendMessage('model', "Sorry, I had trouble processing that request. Please try again.");
+        console.error(err);
+      }
+    }
+
+    function sendQuickPrompt(promptText) {
+      document.getElementById('chat-input').value = promptText;
+      handleSend();
+    }
+
+    // Reset Conversation
+    async function resetConversation() {
+      if (!confirm("Reset this chat conversation?")) return;
+      await fetch(`/api/demo/reset?session_id=${sessionId}`, { method: 'POST' });
+      const container = document.getElementById('chat-messages');
+      container.innerHTML = '';
+      initWelcome();
+    }
+
+    // Initial Welcome Message
+    function initWelcome() {
+      appendMessage('model', "Hello! Welcome to Aura Luxe Aesthetic & Dental Clinic. I'm your concierge. How may I assist you with services, pricing, or reserving a slot today? ✨");
+    }
+
+    // Load Appointments List
+    async function loadAppointments() {
+      const container = document.getElementById('appointments-container');
+      try {
+        const res = await fetch('/api/demo/appointments?limit=10');
+        const data = await res.json();
+        const apps = data.appointments || [];
+
+        if (apps.length === 0) {
+          container.innerHTML = `<div class="text-center py-6 text-slate-500 text-xs">No appointments booked yet. Ask the bot to book one!</div>`;
+          return;
+        }
+
+        container.innerHTML = apps.map(a => `
+          <div class="bg-slate-950 border border-slate-800 p-2.5 rounded-xl flex items-center justify-between gap-3 text-xs hover:border-slate-700 transition-colors">
+            <div class="space-y-0.5">
+              <div class="flex items-center gap-2">
+                <span class="font-semibold text-white">${escapeHtml(a.client_name)}</span>
+                <span class="text-[10px] bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 px-1.5 py-0.2 rounded font-mono">${escapeHtml(a.booking_id)}</span>
+              </div>
+              <div class="text-slate-400 text-[11px]">${escapeHtml(a.service_name)}</div>
+            </div>
+            <div class="text-right">
+              <div class="font-medium text-emerald-400 text-[11px]">${escapeHtml(a.date_str)}</div>
+              <div class="text-slate-400 text-[10px]">${new Date(a.start_time).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</div>
+            </div>
+          </div>
+        `).join('');
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    // Inspect Slots
+    async function inspectSlots() {
+      const dateVal = document.getElementById('slot-date-picker').value;
+      const display = document.getElementById('slots-display');
+      display.innerHTML = `<span class="text-xs text-slate-500">Checking available slots for ${dateVal}...</span>`;
+
+      try {
+        const res = await fetch(`/api/demo/slots?date=${dateVal}`);
+        const data = await res.json();
+
+        if (data.status === 'closed') {
+          display.innerHTML = `
+            <div class="text-xs text-amber-400 flex items-center gap-2">
+              <i data-lucide="alert-circle" class="w-4 h-4"></i>
+              <span>${data.message} Next open: <strong>${data.next_available_date}</strong></span>
+            </div>
+          `;
+          lucide.createIcons();
+          return;
+        }
+
+        const slots = data.available_slots || [];
+        if (slots.length === 0) {
+          display.innerHTML = `<span class="text-xs text-rose-400">All slots fully booked on ${dateVal}.</span>`;
+          return;
+        }
+
+        display.innerHTML = slots.map(s => `
+          <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
+            ${s}
+          </span>
+        `).join('');
+
+      } catch (err) {
+        display.innerHTML = `<span class="text-xs text-rose-400">Failed to load slots.</span>`;
+        console.error(err);
+      }
+    }
+
+    // Load Services Catalog
+    async function loadConfig() {
+      try {
+        const res = await fetch('/api/demo/config');
+        const cfg = await res.json();
+        const services = cfg.services || [];
+        const container = document.getElementById('services-list');
+
+        container.innerHTML = services.slice(0, 6).map(s => `
+          <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800">
+            <div class="flex justify-between items-start gap-1">
+              <span class="font-medium text-slate-200 text-xs">${escapeHtml(s.short_name)}</span>
+              <span class="text-emerald-400 font-bold text-xs">₹${s.price_inr.toLocaleString()} <span class="text-slate-500 text-[10px]">($${s.price_usd})</span></span>
+            </div>
+            <p class="text-[10px] text-slate-400 mt-1 line-clamp-1">${escapeHtml(s.description)}</p>
+          </div>
+        `).join('');
+
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    // Init on Page Load
+    window.addEventListener('DOMContentLoaded', () => {
+      initWelcome();
+      loadAppointments();
+      inspectSlots();
+      loadConfig();
+      lucide.createIcons();
+    });
+  </script>
+
+</body>
+</html>
